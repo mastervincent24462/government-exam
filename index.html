@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliken Secondary School Government Exam</title>
+  <link rel="icon" type="image/jpeg" href="images/ELIKEN LOGO.jpeg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      padding: 15px; 
+      background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    #container { 
+      width: 100%;
+      max-width: 1000px; 
+      margin: auto; 
+      background: white; 
+      padding: 25px; 
+      border-radius: 15px; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    .hidden { display: none; }
+    
+    /* Classic header styling */
+    .header-banner {
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(to right, #8B0000, #A52A2A);
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 2px solid #654321;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .header-banner h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      font-weight: bold;
+    }
+    
+    .header-banner p {
+      font-style: italic;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+    
+    /* School logo styling */
+    .header-image { 
+      width: 180px; 
+      height: 180px; 
+      object-fit: contain; 
+      margin: 10px auto 20px; 
+      display: block;
+      border: 3px solid #8B0000;
+      border-radius: 50%;
+      background: #f9f9f9;
+      padding: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    
+    h2 {
+      text-align: center;
+      color: #8B0000;
+      margin: 15px 0 25px;
+      font-size: 1.6rem;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 12px;
+    }
+    
+    h3 {
+      color: #2c3e50;
+      margin: 20px 0 12px;
+      font-size: 1.3rem;
+      border-left: 4px solid #8B0000;
+      padding-left: 10px;
+    }
+    
+    /* Login section styling */
+    #loginSection {
+      text-align: center;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    
+    #loginSection label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: 600;
+      color: #2c3e50;
+      text-align: left;
+      max-width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    #loginSection input, #loginSection select {
+      width: 100%;
+      max-width: 350px;
+      padding: 12px;
+      margin: 5px auto;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      display: block;
+      transition: border-color 0.3s;
+    }
+    
+    #loginSection input:focus, #loginSection select:focus {
+      border-color: #8B0000;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+    }
+    
+    /* Button styling - classic elegant */
+    button {
+      background: linear-gradient(to bottom, #8B0000, #650000);
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 15px 5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      letter-spacing: 0.5px;
+    }
+    
+    button:hover {
+      background: linear-gradient(to bottom, #a52a2a, #8B0000);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+    
+    button:active { transform: translateY(1px); }
+    
+    /* Timer styling */
+    #timer { 
+      font-size: 28px; 
+      font-weight: bold; 
+      color: #c00;
+      background: #fff8e1;
+      padding: 8px 20px;
+      border-radius: 30px;
+      display: inline-block;
+      border: 2px solid #ffc107;
+      margin: 10px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    /* Question styling */
+    .question { 
+      margin-bottom: 20px; 
+      padding: 18px; 
+      background: #f8f9fa; 
+      border-radius: 10px; 
+      border-left: 4px solid #4a6fa5;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    
+    .question:hover {
+      transform: translateX(3px);
+      border-left-color: #8B0000;
+    }
+    
+    .question b {
+      display: block;
+      margin-bottom: 10px;
+      color: #2c3e50;
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+    
+    /* Class badge for questions */
+    .class-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    
+    .badge-ss1 { background: #2196f3; color: white; }
+    .badge-ss2 { background: #9c27b0; color: white; }
+    
+    /* Radio button styling */
+    input[type="radio"] {
+      margin-right: 8px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+    
+    label.radio-label {
+      display: block;
+      margin: 6px 0;
+      padding: 5px 0 5px 25px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-radius: 4px;
+    }
+    
+    label.radio-label:hover { background: #eef5ff; }
+    
+    /* Score display styling */
+    .score-display { 
+      font-size: 20px; 
+      font-weight: bold; 
+      color: #2e7d32; 
+      margin: 20px 0;
+      padding: 15px;
+      background: #e8f5e9;
+      border-radius: 10px;
+      border-left: 4px solid #4caf50;
+    }
+    
+    .legend-message {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    
+    .legend-up { background: linear-gradient(135deg, #4caf50, #2e7d32); color: white; }
+    .legend-future { background: linear-gradient(135deg, #2196f3, #1565c0); color: white; }
+    
+    .penalty-warning { 
+      color: #c62828; 
+      font-weight: bold; 
+      background: #ffebee;
+      padding: 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 10px 0;
+      border-left: 3px solid #c62828;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      #container { padding: 20px 15px; }
+      .header-image { width: 150px; height: 150px; }
+      .header-banner h1 { font-size: 1.5rem; }
+      .header-banner p { font-size: 1rem; }
+      h2 { font-size: 1.4rem; }
+      #timer { font-size: 24px; }
+      button { width: 100%; max-width: 300px; margin: 10px auto; }
+    }
+    
+    @media (max-width: 480px) {
+      .header-image { width: 130px; height: 130px; }
+      .question { padding: 15px; }
+    }
+    
+    @media print {
+      body { background: white; }
+      #container { box-shadow: none; border: 1px solid #ddd; }
+      button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <!-- SCHOOL LOGO -->
+    <img src="images/ELIKEN LOGO.jpeg" alt="Eliken Secondary School Logo" class="header-image" id="schoolImage" onerror="this.style.display='none'; document.getElementById('logoPlaceholder').style.display='flex';">
+    <div id="logoPlaceholder" style="display:none; text-align:center; margin: 10px auto 20px; width:180px; height:180px; border:3px dashed #8B0000; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#f9f9f9; color:#8B0000; font-weight:bold;">
+      School Logo
+    </div>
+    
+    <!-- CLASSIC HEADER BANNER -->
+    <div class="header-banner">
+      <h1>My people my people .... EK leaders moulding and mending lives ...</h1>
+      <p>Eliken Secondary School Online Government Examination</p>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <div id="loginSection">
+      <h3>Student Login</h3>
+      <p style="margin:15px 0; color:#555; font-size:0.95rem;">Please enter your details to begin the examination</p>
+      
+      <label for="fname">First Name:</label>
+      <input type="text" id="fname" placeholder="Enter your first name" required>
+      
+      <label for="lname">Surname:</label>
+      <input type="text" id="lname" placeholder="Enter your surname" required>
+      
+      <label for="studentClass">Select Your Class:</label>
+      <select id="studentClass" required>
+        <option value="">-- Choose your class --</option>
+        <option value="SS1">SS 1</option>
+        <option value="SS2">SS 2</option>
+      </select>
+      
+      <div style="margin-top:25px;">
+        <button onclick="startExam()">Start Examination</button>
+      </div>
+      <p style="margin-top:20px; font-size:0.9rem; color:#666; font-style:italic;">
+        <strong>Note:</strong> 60 Objective Questions only. Time: 60 minutes. Total: 60 marks.
+      </p>
+    </div>
+
+    <!-- EXAM SECTION -->
+    <div id="examSection" class="hidden">
+      <div style="text-align:center; margin-bottom:15px;">
+        <h3>Time Remaining: <span id="timer">60:00</span></h3>
+        <p style="margin-top:8px; color:#555;"><strong>Total Marks: 60</strong> (60 Objective Questions × 1 mark each)</p>
+        <p id="classIndicator" style="margin-top:5px; font-weight:600; color:#8B0000;"></p>
+      </div>
+      
+      <h3>Objective Questions (Answer ALL 60 questions)</h3>
+      <p style="margin-bottom:15px; color:#555; font-size:0.95rem;">
+        <em>📌 Questions are specific to your class (<span id="questionClassLabel"></span>). Each question carries 1 mark. Select the correct option (A, B, C, or D).</em>
+      </p>
+      <div id="objContainer"></div>
+
+      <div style="text-align:center; margin-top:25px;">
+        <button onclick="submitExam()">Submit Examination</button>
+      </div>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div id="resultSection" class="hidden">
+      <h2 style="color:#2e7d32; border-bottom-color:#4caf50;">✅ Examination Submitted Successfully</h2>
+      <p style="margin:15px 0; font-size:1.1rem;">Your answers have been recorded and saved.</p>
+      
+      <div id="finalScore" class="score-display"></div>
+      
+      <!-- Motivational messages based on score -->
+      <div id="legendMessage" class="legend-message hidden"></div>
+      
+      <div style="background:#e3f2fd; padding:15px; border-radius:10px; margin:20px 0; border-left:4px solid #2196f3;">
+        <p style="font-weight:600; margin-bottom:8px;">📝 Important Notes:</p>
+        <ul style="padding-left:20px; line-height:1.6;">
+          <li>Exam is automatically scored out of <strong>60 marks</strong></li>
+          <li>Passing mark: 30/60 (50%)</li>
+          <li>Results will be reviewed by your Government teacher</li>
+          <li>Keep your login details safe for future reference</li>
+        </ul>
+      </div>
+      
+      <div style="text-align:center; margin-top:20px;">
+        <button onclick="location.reload()">Return to Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginSection = document.getElementById('loginSection');
+    const examSection = document.getElementById('examSection');
+    const resultSection = document.getElementById('resultSection');
+    const timerDisplay = document.getElementById('timer');
+    const finalScoreDisplay = document.getElementById('finalScore');
+    const legendMessageDiv = document.getElementById('legendMessage');
+    const classIndicator = document.getElementById('classIndicator');
+    const questionClassLabel = document.getElementById('questionClassLabel');
+
+    let timeLeft = 60 * 60;
+    let cheatingDetected = false;
+    const CHEATING_PENALTY_MARKS = 1;
+    let timerInterval;
+    let selectedQuestions = [];
+    let studentFname = '';
+    let studentLname = '';
+    let studentClass = '';
+
+    // ========================================================
+    // GOVERNMENT QUESTION BANK - SS1 & SS2
+    // Based on Nigerian Government Scheme of Work
+    // ========================================================
+    
+    const questionBank = [
+      // ==================== SS1 TOPICS ====================
+      // Week 1: Types and Characteristics of Government
+      { q: "Government can be defined as the", a: ["Group of people in a country", "System through which a state is organized and controlled", "Building where politicians work", "Military force of a nation"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "Which of these is NOT a characteristic of government?", a: ["Territory", "Population", "Profit-making", "Sovereignty"], correct: "C", class: "SS1", topic: "Types of Government" },
+      { q: "The primary purpose of government is to", a: ["Make money for leaders", "Maintain law and order and promote welfare", "Control all businesses", "Collect taxes only"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "Which of these is a function of government?", a: ["Protection of lives and property", "Making profit from citizens", "Controlling religious activities", "Owning all private businesses"], correct: "A", class: "SS1", topic: "Types of Government" },
+      { q: "A government where power is held by one person is called", a: ["Democracy", "Autocracy", "Oligarchy", "Republic"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "Democracy is government of the people, by the people and for the people. Who said this?", a: ["George Washington", "Abraham Lincoln", "Winston Churchill", "Nelson Mandela"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "Which type of government is based on the rule of law?", a: ["Dictatorship", "Democratic government", "Monarchy", "Military rule"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "The will of the majority is respected in which type of government?", a: ["Autocracy", "Democracy", "Oligarchy", "Totalitarianism"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "Which of these is a feature of authoritarian government?", a: ["Free elections", "Limited political freedom", "Rule of law", "Independent judiciary"], correct: "B", class: "SS1", topic: "Types of Government" },
+      { q: "Government legitimacy is derived from", a: ["Military force", "Recognition and acceptance by the people", "Wealth of leaders", "Foreign support"], correct: "B", class: "SS1", topic: "Types of Government" },
+      
+      // Week 2: Federal & Confederal Systems
+      { q: "A federal system of government is characterized by", a: ["One central authority only", "Division of powers between central and regional governments", "No regional governments", "Military rule"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "Which country practices a federal system of government?", a: ["United Kingdom", "Nigeria", "France", "Japan"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "In a federal system, the constitution is usually", a: ["Unwritten", "Written and rigid", "Made by the military", "Changed frequently"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "A confederal system is a union of", a: ["Independent states with weak central authority", "One strong central government", "Military states", "Monarchies only"], correct: "A", class: "SS1", topic: "Confederal System" },
+      { q: "Which of these is an advantage of federalism?", a: ["Concentration of power", "Accommodation of diversity", "Quick decision making", "Low cost of governance"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "The residual powers in a federal system belong to the", a: ["Federal government only", "State governments", "Local governments", "Judiciary"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "Which of these is a disadvantage of federalism?", a: ["Encourages unity", "High cost of governance", "Promotes development", "Ensures equity"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "In a confederation, member states can", a: ["Not withdraw", "Withdraw at will", "Never make laws", "Have no constitution"], correct: "B", class: "SS1", topic: "Confederal System" },
+      { q: "The exclusive list in Nigerian federalism contains items for the", a: ["State government", "Federal government", "Local government", "Traditional rulers"], correct: "B", class: "SS1", topic: "Federal System" },
+      { q: "Which organ interprets the constitution in a federal system?", a: ["Executive", "Legislature", "Judiciary", "Military"], correct: "C", class: "SS1", topic: "Federal System" },
+      
+      // Week 3: Presidential System
+      { q: "In a presidential system, the president is both", a: ["Head of state and head of government", "Only head of state", "Only head of government", "Member of legislature"], correct: "A", class: "SS1", topic: "Presidential System" },
+      { q: "Which country practices presidential system?", a: ["United Kingdom", "United States", "Canada", "Australia"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "The principle of separation of powers is prominent in", a: ["Parliamentary system", "Presidential system", "Monarchy", "Military rule"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "In presidential system, the president is elected by the", a: ["Parliament", "People directly or through electors", "Military council", "Judges"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "Which of these is a feature of presidential system?", a: ["Fusion of powers", "Separation of powers", "Collective responsibility", "Prime minister"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "The tenure of office for a president in presidential system is", a: ["Indefinite", "Fixed", "Until death", "At pleasure of parliament"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "Ministers in presidential system are accountable to the", a: ["Parliament", "President", "People directly", "Judiciary"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "Which of these is an advantage of presidential system?", a: ["Quick passage of laws", "Clear separation of powers", "Collective responsibility", "Easy removal of executive"], correct: "B", class: "SS1", topic: "Presidential System" },
+      { q: "A disadvantage of presidential system is", a: ["Dictatorship tendency", "Collective responsibility", "Fast decision making", "Unity of purpose"], correct: "A", class: "SS1", topic: "Presidential System" },
+      { q: "The concept of checks and balances operates in", a: ["Presidential system", "Monarchy", "Military rule", "Dictatorship"], correct: "A", class: "SS1", topic: "Presidential System" },
+      
+      // Week 4: Parliamentary System
+      { q: "In parliamentary system, the head of government is the", a: ["President", "Prime Minister", "King", "Governor"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "Which country practices parliamentary system?", a: ["United States", "United Kingdom", "Brazil", "Mexico"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "In parliamentary system, the executive is drawn from the", a: ["Judiciary", "Legislature", "Military", "Civil service"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "The principle of collective responsibility is found in", a: ["Presidential system", "Parliamentary system", "Monarchy", "Military rule"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "In parliamentary system, the head of state is usually", a: ["The Prime Minister", "The President", "A monarch or ceremonial president", "The Speaker"], correct: "C", class: "SS1", topic: "Parliamentary System" },
+      { q: "A vote of no confidence can remove the government in", a: ["Presidential system", "Parliamentary system", "Monarchy", "Military rule"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "Which of these is an advantage of parliamentary system?", a: ["Separation of powers", "Harmony between executive and legislature", "Fixed tenure", "Direct election of executive"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "A disadvantage of parliamentary system is", a: ["Instability of government", "Clear separation of powers", "Fixed tenure", "Direct mandate"], correct: "A", class: "SS1", topic: "Parliamentary System" },
+      { q: "In parliamentary system, ministers are collectively responsible to the", a: ["President", "Parliament", "People", "Judiciary"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      { q: "The fusion of powers is a feature of", a: ["Presidential system", "Parliamentary system", "Federal system", "Confederal system"], correct: "B", class: "SS1", topic: "Parliamentary System" },
+      
+      // Week 5: Monarchy System
+      { q: "A monarchy is a system where the head of state is a", a: ["President", "King or Queen", "Prime Minister", "Governor"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "In absolute monarchy, the monarch has", a: ["Limited powers", "Unlimited powers", "No powers", "Shared powers"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "Which country practices constitutional monarchy?", a: ["Saudi Arabia", "United Kingdom", "North Korea", "Vatican City"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "In constitutional monarchy, the monarch's powers are limited by the", a: ["Military", "Constitution", "Religious leaders", "Foreign powers"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "Succession in monarchy is usually through", a: ["Election", "Heredity", "Appointment", "Military coup"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "Which of these is a feature of absolute monarchy?", a: ["Rule of law", "No constitution", "Free elections", "Independent judiciary"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "The British monarchy is an example of", a: ["Absolute monarchy", "Constitutional monarchy", "Elective monarchy", "Military monarchy"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "In modern constitutional monarchy, the monarch mainly performs", a: ["Executive functions", "Ceremonial functions", "Legislative functions", "Judicial functions"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "Which of these countries has an absolute monarchy?", a: ["United Kingdom", "Saudi Arabia", "Japan", "Sweden"], correct: "B", class: "SS1", topic: "Monarchy" },
+      { q: "An elective monarchy is where the monarch is", a: ["Born into the position", "Elected by a group", "Appointed by military", "Selected by religion"], correct: "B", class: "SS1", topic: "Monarchy" },
+      
+      // Week 6: Constitution and Constitutionalism
+      { q: "A constitution is best defined as", a: ["A political party manifesto", "A body of rules governing a state", "A military decree", "An international treaty"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "A written constitution is contained in", a: ["Multiple documents", "A single document", "Oral traditions", "Military decrees"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "Which country has an unwritten constitution?", a: ["Nigeria", "United States", "United Kingdom", "France"], correct: "C", class: "SS1", topic: "Constitution" },
+      { q: "A rigid constitution is one that", a: ["Can be easily amended", "Requires special procedures to amend", "Cannot be amended", "Is not written"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "Constitutionalism refers to", a: ["Having a constitution only", "Government based on constitutional principles", "Military rule", "Dictatorship"], correct: "B", class: "SS1", topic: "Constitutionalism" },
+      { q: "The supremacy of the constitution means", a: ["Military is above constitution", "Constitution is the highest law", "President is above constitution", "Judges make constitution"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "Which of these is a function of a constitution?", a: ["Make laws daily", "Define structure of government", "Collect taxes", "Run businesses"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "A federal constitution divides powers between", a: ["Executive and legislature", "Central and regional governments", "Judiciary and executive", "People and government"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "The process of changing a constitution is called", a: ["Legislation", "Amendment", "Execution", "Judication"], correct: "B", class: "SS1", topic: "Constitution" },
+      { q: "Which organ is responsible for interpreting the constitution?", a: ["Executive", "Legislature", "Judiciary", "Military"], correct: "C", class: "SS1", topic: "Constitution" },
+      
+      // Week 8: The Executive
+      { q: "The executive arm of government is responsible for", a: ["Making laws", "Implementing laws", "Interpreting laws", "Amending constitution"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "The head of the executive in Nigeria is the", a: ["Senate President", "President", "Chief Justice", "Speaker"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "Which of these is a function of the executive?", a: ["Passing bills", "Enforcing laws", "Interpreting laws", "Impeaching judges"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "The cabinet is part of the", a: ["Legislature", "Executive", "Judiciary", "Electoral commission"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "Ministers are appointed by the", a: ["Parliament", "President/Prime Minister", "Judges", "People directly"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "The civil service assists the", a: ["Legislature", "Executive", "Judiciary", "Political parties"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "Which of these is NOT a function of the executive?", a: ["Maintaining law and order", "Making laws", "Defending the nation", "Conducting foreign relations"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "The executive can check the legislature through", a: ["Veto power", "Impeachment", "Judicial review", "Election"], correct: "A", class: "SS1", topic: "Executive" },
+      { q: "Delegated legislation is made by", a: ["Parliament only", "Executive agencies", "Judges", "Political parties"], correct: "B", class: "SS1", topic: "Executive" },
+      { q: "The tenure of the Nigerian President is", a: ["4 years", "5 years", "6 years", "7 years"], correct: "A", class: "SS1", topic: "Executive" },
+      
+      // Week 9: The Legislature
+      { q: "The primary function of the legislature is to", a: ["Execute laws", "Make laws", "Interpret laws", "Enforce laws"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "Nigeria practices which type of legislature?", a: ["Unicameral", "Bicameral", "Tricameral", "Non-cameral"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "The Nigerian National Assembly consists of", a: ["Senate only", "House of Representatives only", "Senate and House of Representatives", "State assemblies only"], correct: "C", class: "SS1", topic: "Legislature" },
+      { q: "A bill becomes law when it is", a: ["Passed by legislature only", "Passed and assented to by executive", "Written by judges", "Published in newspaper"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "The upper chamber in Nigeria is called the", a: ["House of Representatives", "Senate", "State Assembly", "Local Council"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "Members of the legislature are", a: ["Appointed", "Elected", "Selected by military", "Hereditary"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "The legislature can check the executive through", a: ["Veto", "Impeachment", "Judicial review", "Appointment"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "Oversight function of the legislature involves", a: ["Making laws", "Monitoring executive activities", "Interpreting laws", "Collecting taxes"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "The speaker presides over the", a: ["Senate", "House of Representatives", "Judiciary", "Executive council"], correct: "B", class: "SS1", topic: "Legislature" },
+      { q: "A unicameral legislature has", a: ["One chamber", "Two chambers", "Three chambers", "No chambers"], correct: "A", class: "SS1", topic: "Legislature" },
+      
+      // Week 10: The Judiciary
+      { q: "The judiciary is responsible for", a: ["Making laws", "Executing laws", "Interpreting laws", "Collecting taxes"], correct: "C", class: "SS1", topic: "Judiciary" },
+      { q: "The head of the judiciary in Nigeria is the", a: ["President", "Senate President", "Chief Justice of Nigeria", "Attorney General"], correct: "C", class: "SS1", topic: "Judiciary" },
+      { q: "Judicial independence means", a: ["Judges are elected", "Judges are free from external influence", "Judges make laws", "Judges execute laws"], correct: "B", class: "SS1", topic: "Judiciary" },
+      { q: "The Supreme Court is the highest court in", a: ["Legislature", "Executive", "Judiciary", "Military"], correct: "C", class: "SS1", topic: "Judiciary" },
+      { q: "Judicial review is the power of courts to", a: ["Make laws", "Declare laws unconstitutional", "Execute laws", "Appoint ministers"], correct: "B", class: "SS1", topic: "Judiciary" },
+      { q: "Which court handles election petitions in Nigeria?", a: ["Magistrate Court", "Customary Court", "Election Tribunal/Court of Appeal", "Area Court"], correct: "C", class: "SS1", topic: "Judiciary" },
+      { q: "The tenure of judges is usually", a: ["Fixed and secure", "At pleasure of president", "One year only", "Until election"], correct: "A", class: "SS1", topic: "Judiciary" },
+      { q: "The rule of law is upheld by the", a: ["Executive", "Legislature", "Judiciary", "Military"], correct: "C", class: "SS1", topic: "Judiciary" },
+      { q: "Which of these is NOT a function of the judiciary?", a: ["Interpreting laws", "Settling disputes", "Making laws", "Punishing offenders"], correct: "C", class: "SS1", topic: "Judiciary" },
+      { q: "The independence of the judiciary is important for", a: ["Military rule", "Fair justice", "Dictatorship", "Corruption"], correct: "B", class: "SS1", topic: "Judiciary" },
+      
+      // ==================== SS2 TOPICS ====================
+      // Electoral Process & Elections
+      { q: "An election is a process of", a: ["Appointing leaders", "Selecting leaders through voting", "Military takeover", "Hereditary succession"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "Which of these is a type of election?", a: ["Primary election", "General election", "By-election", "All of the above"], correct: "D", class: "SS2", topic: "Electoral Process" },
+      { q: "A by-election is conducted to", a: ["Elect the president", "Fill a vacant position", "Change the constitution", "Remove a governor"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "The electoral process begins with", a: ["Voting", "Voter registration", "Counting votes", "Swearing-in"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "A free and fair election requires", a: ["Military presence", "Independent electoral commission", "One party only", "No observers"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "Electoral violence can be caused by", a: ["Peaceful campaigns", "Political intolerance", "Independent commission", "Observer presence"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "The secret ballot ensures", a: ["Open voting", "Voter privacy", "Multiple voting", "Party control"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "Which of these is a condition for voting?", a: ["Wealth", "Age requirement", "Religion", "Tribe"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "Electoral malpractice includes", a: ["Voter registration", "Vote buying", "Peaceful campaigns", "Observer monitoring"], correct: "B", class: "SS2", topic: "Electoral Process" },
+      { q: "The final stage of electoral process is", a: ["Voter registration", "Campaign", "Declaration of results", "Nomination"], correct: "C", class: "SS2", topic: "Electoral Process" },
+      
+      // Franchise/Suffrage
+      { q: "Franchise refers to the right to", a: ["Own property", "Vote", "Speak freely", "Travel"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Universal adult suffrage means all adults can vote regardless of", a: ["Age", "Gender, race, or wealth", "Citizenship", "Residence"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Limited suffrage restricts voting based on", a: ["Citizenship only", "Property, education, or gender", "Age only", "Residence only"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Women got the right to vote in Nigeria in", a: ["1960", "1979", "1999", "2015"], correct: "A", class: "SS2", topic: "Franchise" },
+      { q: "The voting age in Nigeria is", a: ["16 years", "18 years", "21 years", "25 years"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Which of these is a qualification to vote in Nigeria?", a: ["Ownership of property", "Nigerian citizenship", "University degree", "Male gender"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Disenfranchisement means", a: ["Getting voting rights", "Losing voting rights", "Multiple voting", "Secret voting"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Compulsory voting means citizens", a: ["Cannot vote", "Must vote by law", "Can choose not to vote", "Vote secretly"], correct: "B", class: "SS2", topic: "Franchise" },
+      { q: "Which country practices compulsory voting?", a: ["Nigeria", "United States", "Australia", "United Kingdom"], correct: "C", class: "SS2", topic: "Franchise" },
+      { q: "The expansion of suffrage is a sign of", a: ["Dictatorship", "Democratic development", "Military rule", "Monarchy"], correct: "B", class: "SS2", topic: "Franchise" },
+      
+      // Types of Electoral System
+      { q: "An electoral system determines how", a: ["Laws are made", "Votes are converted to seats", "Judges are appointed", "Taxes are collected"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "First Past The Post system means the candidate with", a: ["50% + 1 votes wins", "Most votes wins", "Least votes wins", "All votes wins"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "Proportional representation allocates seats based on", a: ["Population", "Percentage of votes", "Geographical area", "Party strength"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "Which electoral system is used in Nigerian presidential elections?", a: ["First Past The Post", "Two-round system", "Proportional representation", "Electoral college"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "A two-round system requires a candidate to get", a: ["Simple majority", "Absolute majority (50% + 1)", "Least votes", "Party nomination only"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "An advantage of First Past The Post is", a: ["Proportional representation", "Simplicity and clear results", "Multiple parties", "Coalition governments"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "A disadvantage of proportional representation is", a: ["Clear majority", "Coalition governments", "Simple counting", "Two-party system"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "Multi-member constituency is associated with", a: ["First Past The Post", "Proportional representation", "Two-round system", "Electoral college"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "The electoral system affects the", a: ["Judiciary", "Party system", "Military", "Civil service"], correct: "B", class: "SS2", topic: "Electoral System" },
+      { q: "Which system tends to produce two-party systems?", a: ["Proportional representation", "First Past The Post", "Mixed system", "Random selection"], correct: "B", class: "SS2", topic: "Electoral System" },
+      
+      // Electoral Commission & Officials
+      { q: "INEC stands for", a: ["Independent National Electoral Commission", "International National Electoral Committee", "Independent Nigerian Election Commission", "Internal National Electoral Commission"], correct: "A", class: "SS2", topic: "Electoral Commission" },
+      { q: "The primary function of INEC is to", a: ["Make laws", "Conduct elections", "Interpret laws", "Collect taxes"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "INEC should be independent to ensure", a: ["Party control", "Free and fair elections", "Military rule", "Corruption"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "The chairman of INEC is appointed by the", a: ["National Assembly", "President", "Judiciary", "Political parties"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "Electoral officials include all EXCEPT", a: ["Presiding officers", "Poll clerks", "Security agents", "Party agents"], correct: "C", class: "SS2", topic: "Electoral Commission" },
+      { q: "The role of party agents at polling units is to", a: ["Count votes", "Observe and represent their party", "Conduct elections", "Arrest voters"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "INEC is funded mainly by", a: ["Political parties", "Government budget", "Foreign donors", "Voter fees"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "Which of these is a challenge facing INEC?", a: ["Too much funding", "Logistical problems", "Too many staff", "No elections"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "Electoral commission members should be", a: ["Party members", "Non-partisan", "Military officers", "Business people"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      { q: "The tenure of INEC chairman is", a: ["2 years", "5 years", "10 years", "Life"], correct: "B", class: "SS2", topic: "Electoral Commission" },
+      
+      // Public Opinion & Mass Media
+      { q: "Public opinion refers to", a: ["Government decisions", "Views held by majority of people", "Media reports", "Party manifestos"], correct: "B", class: "SS2", topic: "Public Opinion" },
+      { q: "Which of these shapes public opinion?", a: ["Weather", "Mass media", "Traffic", "Sports"], correct: "B", class: "SS2", topic: "Public Opinion" },
+      { q: "Mass media includes all EXCEPT", a: ["Newspapers", "Radio", "Television", "Private conversations"], correct: "D", class: "SS2", topic: "Mass Media" },
+      { q: "The media is called the fourth estate because it", a: ["Makes laws", "Influences public opinion", "Collects taxes", "Judges cases"], correct: "B", class: "SS2", topic: "Mass Media" },
+      { q: "A free press is important for", a: ["Dictatorship", "Democracy", "Military rule", "Censorship"], correct: "B", class: "SS2", topic: "Mass Media" },
+      { q: "Media censorship means", a: ["Free reporting", "Controlling media content", "Multiple stations", "Independent journalism"], correct: "B", class: "SS2", topic: "Mass Media" },
+      { q: "Public opinion can be measured through", a: ["Elections only", "Opinion polls", "Military decrees", "Court cases"], correct: "B", class: "SS2", topic: "Public Opinion" },
+      { q: "The media can check government through", a: ["Investigative journalism", "Censorship", "Bribery", "Silence"], correct: "A", class: "SS2", topic: "Mass Media" },
+      { q: "Social media has impacted public opinion by", a: ["Reducing information", "Increasing citizen participation", "Stopping elections", "Closing newspapers"], correct: "B", class: "SS2", topic: "Mass Media" },
+      { q: "Propaganda in media is used to", a: ["Inform objectively", "Manipulate opinions", "Entertain only", "Educate fairly"], correct: "B", class: "SS2", topic: "Mass Media" },
+      
+      // Civil Service & Commission
+      { q: "The civil service is composed of", a: ["Elected officials", "Career public servants", "Military officers", "Political appointees"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "Civil servants are employed based on", a: ["Political affiliation", "Merit and qualification", "Tribal connection", "Religion"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "The civil service is expected to be", a: ["Partisan", "Neutral and impartial", "Political", "Temporary"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "The Federal Civil Service Commission is responsible for", a: ["Making laws", "Appointing and promoting civil servants", "Collecting taxes", "Conducting elections"], correct: "B", class: "SS2", topic: "Civil Service Commission" },
+      { q: "Anonymity in civil service means", a: ["Civil servants take public credit", "Ministers take credit for policies", "No one works", "Everyone is famous"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "Permanence in civil service ensures", a: ["Frequent changes", "Continuity of government", "Political interference", "Instability"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "Which of these is a function of civil service?", a: ["Making laws", "Implementing government policies", "Judging cases", "Conducting elections"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "A problem facing the civil service is", a: ["Too much efficiency", "Bureaucratic red tape", "Too few workers", "No offices"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "Civil service reforms aim to improve", a: ["Corruption", "Efficiency and service delivery", "Political interference", "Nepotism"], correct: "B", class: "SS2", topic: "Civil Service" },
+      { q: "The head of the civil service is the", a: ["President", "Head of Civil Service", "Senate President", "Chief Justice"], correct: "B", class: "SS2", topic: "Civil Service" },
+      
+      // Public Corporation
+      { q: "A public corporation is owned by the", a: ["Private individuals", "Government", "Foreign companies", "Religious groups"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Which of these is a public corporation in Nigeria?", a: ["MTN", "NNPC", "Dangote Cement", "GTBank"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Public corporations are established to", a: ["Make maximum profit", "Provide essential services", "Support political parties", "Employ relatives"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Public corporations are funded mainly by", a: ["Private donations", "Government and revenue", "Foreign aid only", "Religious groups"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "A characteristic of public corporation is", a: ["Private ownership", "State ownership", "Individual management", "No board"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Public corporations are managed by a", a: ["President only", "Board of Directors", "Military council", "Community elders"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "A problem of public corporations is", a: ["Too much profit", "Inefficiency and corruption", "Too few workers", "No customers"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Privatization of public corporations means", a: ["Government takes over", "Selling to private sector", "Closing down", "Expanding services"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Public corporations enjoy", a: ["No legal status", "Legal personality", "No board", "Private funding only"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      { q: "Which sector commonly has public corporations?", a: ["Fashion", "Power and water", "Restaurants", "Social media"], correct: "B", class: "SS2", topic: "Public Corporation" },
+      
+      // Local Government
+      { q: "Local government is the ___ tier of government in Nigeria", a: ["First", "Second", "Third", "Fourth"], correct: "C", class: "SS2", topic: "Local Government" },
+      { q: "The primary function of local government is to", a: ["Make national laws", "Provide grassroots services", "Conduct foreign relations", "Print money"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "Local government in Nigeria was recognized in the", a: ["1960 Constitution", "1976 Reforms", "1999 Constitution only", "Military decree"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "The head of a local government is the", a: ["Governor", "Chairman", "President", "Senator"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "Local government councils are elected every", a: ["2 years", "3 years", "4 years", "5 years"], correct: "C", class: "SS2", topic: "Local Government" },
+      { q: "Which of these is a function of local government?", a: ["Defense", "Primary education", "Foreign policy", "Currency"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "Local government revenue sources include", a: ["Oil revenue", "Statutory allocation and taxes", "Foreign aid", "Military funding"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "The State Joint Local Government Account is for", a: ["Federal funds", "Distributing funds to LGAs", "Private donations", "Foreign grants"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "A challenge facing local government is", a: ["Too much autonomy", "Financial dependence on states", "Too many workers", "No elections"], correct: "B", class: "SS2", topic: "Local Government" },
+      { q: "Local government reforms aim to improve", a: ["Corruption", "Autonomy and efficiency", "State control", "Military rule"], correct: "B", class: "SS2", topic: "Local Government" },
+      
+      // Mixed/General Questions (All Classes)
+      { q: "The capital of Nigeria is", a: ["Lagos", "Abuja", "Kano", "Port Harcourt"], correct: "B", class: "ALL", topic: "General" },
+      { q: "Nigeria got independence in", a: ["1950", "1960", "1970", "1980"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The Nigerian flag has how many colors?", a: ["One", "Two", "Three", "Four"], correct: "B", class: "ALL", topic: "General" },
+      { q: "Democracy was restored in Nigeria in", a: ["1990", "1999", "2007", "2015"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The current Nigerian constitution was promulgated in", a: ["1979", "1989", "1999", "2007"], correct: "C", class: "ALL", topic: "General" },
+      { q: "Nigeria has how many states?", a: ["32", "36", "38", "40"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The eagle in the Nigerian coat of arms represents", a: ["Peace", "Strength", "Agriculture", "Unity"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The green color in Nigerian flag represents", a: ["Peace", "Agriculture", "Unity", "Strength"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The white color in Nigerian flag represents", a: ["War", "Peace", "Agriculture", "Oil"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The motto of Nigeria is", a: ["Unity and Faith", "Unity and Faith, Peace and Progress", "One Nation", "Together Forever"], correct: "B", class: "ALL", topic: "General" },
+      { q: "Citizenship can be acquired through all EXCEPT", a: ["Birth", "Registration", "Naturalization", "Theft"], correct: "D", class: "ALL", topic: "General" },
+      { q: "A citizen's duty includes", a: ["Paying taxes", "Evading taxes", "Corruption", "Tribalism"], correct: "A", class: "ALL", topic: "General" },
+      { q: "Human rights are", a: ["Given by government", "Inherent and fundamental", "Only for rich", "Only for men"], correct: "B", class: "ALL", topic: "General" },
+      { q: "The rule of law means", a: ["Military rule", "Everyone subject to law", "President above law", "Judges make law"], correct: "B", class: "ALL", topic: "General" },
+      { q: "Political participation includes", a: ["Voting", "Avoiding politics", "Violence", "Corruption"], correct: "A", class: "ALL", topic: "General" }
+    ];
+
+    // ========================================================
+    // UTILITY FUNCTIONS
+    // ========================================================
+    
+    function shuffle(arr) {
+      const array = [...arr];
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function getQuestionsByClass(questionBank, studentClass) {
+      if (studentClass === "ALL") return questionBank;
+      return questionBank.filter(q => q.class === studentClass || q.class === "ALL");
+    }
+
+    function generateQuestions() {
+      const objContainer = document.getElementById('objContainer');
+
+      // Filter and select 60 questions for the student's class
+      const eligibleQuestions = getQuestionsByClass(questionBank, studentClass);
+      selectedQuestions = shuffle(eligibleQuestions).slice(0, 60);
+
+      objContainer.innerHTML = '';
+
+      // Generate Questions with Class Badges
+      const classBadgeMap = {
+        "SS1": '<span class="class-badge badge-ss1">SS1</span>',
+        "SS2": '<span class="class-badge badge-ss2">SS2</span>',
+        "ALL": '<span class="class-badge" style="background:#607d8b;color:white">General</span>'
+      };
+      
+      selectedQuestions.forEach((q, index) => {
+        const options = shuffle(q.a);
+        const correctOptionText = q.a[q.correct.charCodeAt(0) - 'A'.charCodeAt(0)];
+        q.correctOptionText = correctOptionText;
+        const badge = classBadgeMap[q.class] || '';
+        
+        objContainer.innerHTML += `
+          <div class='question'>
+            <b>${index+1}. ${q.q}</b> ${badge}<br>
+            <label class='radio-label'><input type='radio' name='obj${index}' value='${options[0]}'> A. ${options[0]}</label>
+            <label class='radio-label'><input type='radio' name='obj${index}' value='${options[1]}'> B. ${options[1]}</label>
+            <label class='radio-label'><input type='radio' name='obj${index}' value='${options[2]}'> C. ${options[2]}</label>
+            <label class='radio-label'><input type='radio' name='obj${index}' value='${options[3]}'> D. ${options[3]}</label>
+          </div>`;
+      });
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        timeLeft--;
+        
+        if (timeLeft === 300) {
+          timerDisplay.style.color = '#ff9800';
+          timerDisplay.style.animation = 'pulse 1s infinite';
+        }
+        if (timeLeft === 60) {
+          timerDisplay.style.color = '#f44336';
+          timerDisplay.style.animation = 'pulse 0.5s infinite';
+        }
+        
+        if (timeLeft < 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden && !cheatingDetected && !examSection.classList.contains('hidden')) {
+        cheatingDetected = true;
+        alert("⚠️ WARNING: Leaving the exam tab is against examination rules.\nA 1-mark penalty will be applied to your score.");
+      }
+    });
+
+    function startExam() {
+      studentFname = document.getElementById('fname').value.trim();
+      studentLname = document.getElementById('lname').value.trim();
+      studentClass = document.getElementById('studentClass').value;
+      
+      if (!studentFname || !studentLname) {
+        alert("❌ Please enter both your first name and surname to proceed.");
+        return;
+      }
+      if (!studentClass) {
+        alert("❌ Please select your class (SS1 or SS2) to proceed.");
+        return;
+      }
+
+      const storageKey = `eliken_govt_exam_${studentClass}_${studentFname.toLowerCase()}_${studentLname.toLowerCase()}`;
+      
+      if (localStorage.getItem(storageKey)) {
+        try {
+          const stored = JSON.parse(localStorage.getItem(storageKey));
+          if (stored.status === 'submitted') {
+            alert("ℹ️ You have already completed this examination. Contact your instructor for results.");
+            return;
+          }
+        } catch (e) {
+          alert("Session error. Please refresh and try again.");
+          return;
+        }
+      }
+
+      localStorage.setItem(storageKey, JSON.stringify({ 
+        status: 'in-progress', 
+        startTime: new Date().toISOString(),
+        student: { fname: studentFname, lname: studentLname, class: studentClass }
+      }));
+
+      classIndicator.textContent = `Class: ${studentClass}`;
+      questionClassLabel.textContent = studentClass;
+      
+      loginSection.classList.add('hidden');
+      examSection.classList.remove('hidden');
+      
+      generateQuestions();
+      startTimer();
+      window.scrollTo(0, 0);
+    }
+
+    function calculateScore() {
+      let score = 0;
+      const markPerQuestion = 1; // 60 questions × 1 mark = 60 marks
+      
+      selectedQuestions.forEach((q, index) => {
+        const radios = document.getElementsByName(`obj${index}`);
+        for (const radio of radios) {
+          if (radio.checked && radio.value === q.correctOptionText) {
+            score += markPerQuestion;
+            break;
+          }
+        }
+      });
+      
+      return {
+        score: score,
+        maxScore: 60
+      };
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      
+      const scores = calculateScore();
+      let finalScore = scores.score;
+      let penaltyApplied = 0;
+      
+      if (cheatingDetected) {
+        penaltyApplied = CHEATING_PENALTY_MARKS;
+        finalScore = Math.max(0, scores.score - penaltyApplied);
+      }
+
+      const storageKey = `eliken_govt_exam_${studentClass}_${studentFname.toLowerCase()}_${studentLname.toLowerCase()}`;
+      
+      const resultData = {
+        student: { fname: studentFname, lname: studentLname, class: studentClass },
+        scores: {
+          rawScore: scores.score,
+          finalScore: finalScore,
+          penalty: penaltyApplied,
+          maxScore: scores.maxScore
+        },
+        cheatingDetected,
+        submissionTime: new Date().toLocaleString('en-NG'),
+        status: 'submitted'
+      };
+      
+      localStorage.setItem(storageKey, JSON.stringify(resultData));
+      
+      examSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+      
+      let penaltyNote = cheatingDetected 
+        ? `<br><span class="penalty-warning">⚠️ ${penaltyApplied}-mark penalty applied for tab switching</span>`
+        : '';
+      
+      // Adjusted thresholds for 60 marks (50% = 30 marks)
+      finalScoreDisplay.innerHTML = `
+        🎯 Final Score: <strong>${finalScore} / ${scores.maxScore}</strong> marks${penaltyNote}
+        <br>📊 Percentage: ${((finalScore/scores.maxScore)*100).toFixed(1)}%
+        <br>👤 Class: ${studentClass}
+        <br>⏰ Submitted: ${new Date().toLocaleString('en-NG')}
+      `;
+      
+      // Display motivational message (30+ = Legend for 60 marks exam)
+      legendMessageDiv.classList.remove('hidden', 'legend-up', 'legend-future');
+      if (finalScore >= 30) {
+        legendMessageDiv.classList.add('legend-up');
+        legendMessageDiv.innerHTML = "👍 YOU ARE A LEGEND! Keep shining, EK leader! 🌟";
+      } else {
+        legendMessageDiv.classList.add('legend-future');
+        legendMessageDiv.innerHTML = "💪 YOU WILL BE A LEGEND ONE DAY! Keep learning and growing! 🌱";
+      }
+      
+      alert(`✅ Exam submitted successfully!\n\nClass: ${studentClass}\nScore: ${finalScore}/60 (${((finalScore/scores.maxScore)*100).toFixed(1)}%)\n${cheatingDetected ? 'Penalty Applied: 1 mark\n' : ''}\n\n${finalScore >= 30 ? '👍 You are a legend!' : '💪 You will be a legend one day!'}`);
+      
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById('schoolImage').onerror = function() {
+      this.style.display = 'none';
+      document.getElementById('logoPlaceholder').style.display = 'flex';
+    };
+  </script>
+</body>
+</html>
